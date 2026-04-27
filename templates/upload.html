@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2>رفع مخطوطة جديدة</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">عنوان المخطوطة</label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="script_type" class="form-label">نوع الخط</label>
+                        <select class="form-select" id="script_type" name="script_type">
+                            <option value="Naskh">نسخ</option>
+                            <option value="Ruq'ah">رقعة</option>
+                            <option value="Diwani">ديواني</option>
+                            <option value="Thuluth">ثلث</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="origin" class="form-label">مصدر المخطوطة</label>
+                        <select class="form-select" id="origin" name="origin">
+                            <option value="Jordan">الأردن</option>
+                            <option value="KSA">المملكة العربية السعودية</option>
+                            <option value="Qatar">قطر</option>
+                            <option value="UAE">الإمارات العربية المتحدة</option>
+                            <option value="Kuwait">الكويت</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="file" class="form-label">صورة المخطوطة</label>
+                        <input type="file" class="form-control" id="file" name="file" 
+                               accept="image/png, image/jpeg, image/tiff" required>
+                        <div class="form-text">الملفات المسموحة: PNG, JPG, TIFF (الحد الأقصى 16MB)</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">رفع المخطوطة</button>
+                    <a href="/" class="btn btn-secondary">إلغاء</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

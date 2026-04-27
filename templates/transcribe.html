@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+                <h2>نسخ المخطوطة: {{ manuscript.title }}</h2>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <img src="{{ url_for('uploaded_file', filename=manuscript.image_path) }}" 
+                             class="img-fluid" alt="{{ manuscript.title }}">
+                    </div>
+                    <div class="col-md-6">
+                        <form method="POST">
+                            <div class="mb-3">
+                                <label for="contributor" class="form-label">اسمك (اختياري)</label>
+                                <input type="text" class="form-control" id="contributor" name="contributor" 
+                                       placeholder="مجهول">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="arabic_text" class="form-label">النص العربي المنسوخ</label>
+                                <textarea class="form-control" id="arabic_text" name="arabic_text" 
+                                          rows="10" required style="font-size: 1.3em; direction: rtl;"
+                                          placeholder="اكتب النص العربي هنا..."></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="confidence" class="form-label">درجة الثقة في النسخ (0-1)</label>
+                                <input type="range" class="form-range" id="confidence" name="confidence" 
+                                       min="0" max="1" step="0.1" value="0.8">
+                                <div class="text-center" id="confidenceValue">0.8</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="notes" class="form-label">ملاحظات (اختياري)</label>
+                                <textarea class="form-control" id="notes" name="notes" rows="3"
+                                          placeholder="أي ملاحظات حول النسخ..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success btn-lg">حفظ النسخ</button>
+                            <a href="/manuscript/{{ manuscript.id }}" class="btn btn-secondary btn-lg">إلغاء</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('confidence').addEventListener('input', function(e) {
+    document.getElementById('confidenceValue').textContent = e.target.value;
+});
+</script>
+{% endblock %}

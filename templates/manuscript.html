@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h2>{{ manuscript.title }}</h2>
+            </div>
+            <div class="card-body">
+                <img src="{{ url_for('uploaded_file', filename=manuscript.image_path) }}" 
+                     class="img-fluid mb-3" alt="{{ manuscript.title }}">
+                <dl class="row">
+                    <dt class="col-sm-4">نوع الخط:</dt>
+                    <dd class="col-sm-8">{{ manuscript.script_type }}</dd>
+                    
+                    <dt class="col-sm-4">المصدر:</dt>
+                    <dd class="col-sm-8">{{ manuscript.origin }}</dd>
+                    
+                    <dt class="col-sm-4">تاريخ الرفع:</dt>
+                    <dd class="col-sm-8">{{ manuscript.uploaded_at.strftime('%Y-%m-%d') }}</dd>
+                    
+                    <dt class="col-sm-4">عدد النسخ:</dt>
+                    <dd class="col-sm-8">{{ manuscript.transcriptions|length }}</dd>
+                </dl>
+                <a href="/transcribe/{{ manuscript.id }}" class="btn btn-success">نسخ هذه المخطوطة</a>
+                <a href="/" class="btn btn-secondary">العودة للقائمة</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <h3>النسخ المقدمة</h3>
+        {% for transcription in manuscript.transcriptions %}
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between">
+                <span>المساهم: {{ transcription.contributor }}</span>
+                <small>{{ transcription.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+            </div>
+            <div class="card-body">
+                <p class="card-text" style="font-size: 1.2em; direction: rtl;">{{ transcription.arabic_text }}</p>
+                {% if transcription.notes %}
+                <p class="card-text text-muted"><small>ملاحظات: {{ transcription.notes }}</small></p>
+                {% endif %}
+                <p class="card-text">
+                    <span class="badge bg-info">درجة الثقة: {{ transcription.confidence_score|round(2) }}</span>
+                </p>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            لا توجد نسخ بعد. كن أول من يساهم!
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

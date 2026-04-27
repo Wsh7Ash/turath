@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4">منصة تراث لنسخ المخطوطات العربية</h1>
+    <p class="lead">ساهم في الحفاظ على التراث العربي من خلال نسخ المخطوطات التاريخية</p>
+    <a href="/upload" class="btn btn-primary btn-lg">رفع مخطوطة جديدة</a>
+</div>
+
+<h2 class="mb-4">المخطوطات المتاحة</h2>
+<div class="row">
+    {% for manuscript in manuscripts %}
+    <div class="col-md-4 mb-4">
+        <div class="card manuscript-card">
+            <img src="{{ url_for('uploaded_file', filename=manuscript.image_path) }}" 
+                 class="card-img-top manuscript-img" alt="{{ manuscript.title }}">
+            <div class="card-body">
+                <h5 class="card-title">{{ manuscript.title }}</h5>
+                <p class="card-text">
+                    <small class="text-muted">
+                        الخط: {{ manuscript.script_type }} | 
+                        المصدر: {{ manuscript.origin }}
+                    </small>
+                </p>
+                <p class="card-text">
+                    عدد النسخ: {{ manuscript.transcriptions|length }}
+                </p>
+                <a href="/manuscript/{{ manuscript.id }}" class="btn btn-outline-primary btn-sm">عرض التفاصيل</a>
+                <a href="/transcribe/{{ manuscript.id }}" class="btn btn-success btn-sm">نسخ المخطوطة</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            لا توجد مخطوطات حالياً. كن أول من يرفع مخطوطة!
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
