@@ -1,0 +1,9 @@
+{
+  "fixture_id": "page-catalog-001",
+  "origin": "Original synthetic catalog-card fixture created for Turath MVP",
+  "license": "CC-BY-4.0 for fixture metadata; synthetic SVG may be reused with label retained",
+  "rights_basis": "synthetic",
+  "sensitivity": "low",
+  "allowed_use": "Local demo, docs, tests, and screenshots with synthetic label retained",
+  "removal_contact": "rights@example.org"
+}

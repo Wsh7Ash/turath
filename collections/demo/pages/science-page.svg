@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img" aria-label="Synthetic Arabic science manuscript page">
+  <rect width="900" height="1200" fill="#f5ead2"/>
+  <rect x="70" y="70" width="760" height="1060" fill="#fff8e8" stroke="#b8995f" stroke-width="4"/>
+  <text x="450" y="150" text-anchor="middle" font-family="serif" font-size="44" fill="#6c2f2f">رسالة تركيبية في الأسطرلاب</text>
+  <circle cx="450" cy="430" r="145" fill="none" stroke="#116a68" stroke-width="8"/>
+  <line x1="450" y1="285" x2="450" y2="575" stroke="#116a68" stroke-width="5"/>
+  <line x1="305" y1="430" x2="595" y2="430" stroke="#116a68" stroke-width="5"/>
+  <text x="760" y="690" text-anchor="end" font-family="serif" font-size="34" fill="#3b2c20">جدول العرض وتعليق المعلم</text>
+  <text x="760" y="750" text-anchor="end" font-family="serif" font-size="30" fill="#3b2c20">هذه صفحة تعليمية مصطنعة وليست مخطوطاً حقيقياً</text>
+  <text x="450" y="1060" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#116a68">SYNTHETIC FIXTURE</text>
+</svg>
