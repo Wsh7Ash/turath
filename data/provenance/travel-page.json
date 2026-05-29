@@ -1,0 +1,9 @@
+{
+  "fixture_id": "page-travel-001",
+  "origin": "Original synthetic fixture created for restricted-rights workflow tests",
+  "license": "Demo-only restricted fixture",
+  "rights_basis": "synthetic",
+  "sensitivity": "location-sensitive",
+  "allowed_use": "Local review workflow only; public exhibit must be blocked",
+  "removal_contact": "rights@example.org"
+}

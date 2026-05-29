@@ -1,15 +1,21 @@
-# Python
+.env
+.env.*
+!.env.example
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
+.pytest_cache/
+.venv/
 env/
 venv/
 ENV/
-build/
-develop-eggs/
+node_modules/
 dist/
+build/
+coverage/
+develop-eggs/
 downloads/
 eggs/
 .eggs/
@@ -22,31 +28,24 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-
-# Flask
 instance/
 .webassets-cache
-
-# Database
 *.db
 *.sqlite
 *.sqlite3
-
-# Uploads
 uploads/*.jpg
 uploads/*.jpeg
 uploads/*.png
 uploads/*.tiff
 uploads/*.tif
 !uploads/.gitkeep
-
-# IDE
+*.log
+*.pem
+*.key
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
-
-# OS
 .DS_Store
 Thumbs.db

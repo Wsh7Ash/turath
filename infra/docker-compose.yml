@@ -1,0 +1,20 @@
+services:
+  catalog-api:
+    image: python:3.12-slim
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace
+    environment:
+      PYTHONPATH: /workspace/services/catalog-api
+      DEMO_MODE: "true"
+    command: python -m turath_catalog.server
+    ports:
+      - "8080:8080"
+
+  workbench:
+    image: nginx:1.27-alpine
+    volumes:
+      - ../apps/workbench:/usr/share/nginx/html:ro
+      - ../collections:/usr/share/nginx/collections:ro
+    ports:
+      - "8081:80"

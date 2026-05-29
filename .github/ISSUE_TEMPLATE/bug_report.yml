@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a defect in the local Turath MVP
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+    validations:
+      required: true
+  - type: textarea
+    id: safeguards
+    attributes:
+      label: Rights or safety impact
+      description: Note any effect on rights, provenance, takedown, redaction, or review gates.

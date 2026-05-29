@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose scoped work for the Turath roadmap
+title: "feat: "
+labels: ["roadmap"]
+body:
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Rights, provenance, and conservation constraints
+    validations:
+      required: true
