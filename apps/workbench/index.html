@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Turath Workbench</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="banner">RIGHTS-SAFE SYNTHETIC DEMO</p>
+        <h1>Turath Workbench</h1>
+      </div>
+      <nav aria-label="Primary">
+        <button class="icon-button" type="button" data-view="catalog" title="Catalog">C</button>
+        <button class="icon-button" type="button" data-view="review" title="Review">R</button>
+        <button class="icon-button" type="button" data-view="graph" title="Graph">G</button>
+        <button class="icon-button" type="button" data-view="exhibit" title="Exhibit">E</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="status-band">
+        <div>
+          <strong>Synthetic fixtures only</strong>
+          <span>No real collection scans, no sensitive storage locations, no conservation claims.</span>
+        </div>
+        <div dir="rtl" lang="ar">
+          <strong>عينات تركيبية فقط</strong>
+          <span>لا توجد صور حقيقية أو مواقع تخزين حساسة أو ادعاءات حفظ.</span>
+        </div>
+      </section>
+
+      <section id="catalog" class="workspace active" aria-labelledby="catalog-title">
+        <div class="section-head">
+          <h2 id="catalog-title">Collection Catalog</h2>
+          <button type="button" id="toggleLang">AR / EN</button>
+        </div>
+        <div class="grid">
+          <article class="panel">
+            <h3>Synthetic Treatise on Astrolabe Calibration</h3>
+            <p>Public synthetic fixture with rights and provenance cleared for demo exhibit.</p>
+            <dl>
+              <dt>Script</dt><dd>Naskh-inspired synthetic</dd>
+              <dt>Rights</dt><dd>Public demo allowed</dd>
+              <dt>Review</dt><dd>Curator reviewed</dd>
+            </dl>
+          </article>
+          <article class="panel warning">
+            <h3>Synthetic Travel Account Excerpt</h3>
+            <p>Restricted demo item used to prove public-exhibit blocking behavior.</p>
+            <dl>
+              <dt>Script</dt><dd>Maghribi-inspired synthetic</dd>
+              <dt>Rights</dt><dd>Local review only</dd>
+              <dt>Review</dt><dd>Rights review required</dd>
+            </dl>
+          </article>
+          <article class="panel">
+            <h3>Synthetic Historical Catalog Card</h3>
+            <p>Cataloging fixture with redacted shelf and handling metadata.</p>
+            <dl>
+              <dt>Script</dt><dd>Ruqah-inspired synthetic</dd>
+              <dt>Rights</dt><dd>Public demo allowed</dd>
+              <dt>Review</dt><dd>Curator reviewed</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section id="review" class="workspace" aria-labelledby="review-title">
+        <div class="section-head">
+          <h2 id="review-title">Transcription Review</h2>
+          <span class="badge">OCR uncertainty: 0.18</span>
+        </div>
+        <div class="split">
+          <figure class="page-preview">
+            <img src="../../collections/demo/pages/science-page.svg" alt="Synthetic manuscript page fixture" />
+            <figcaption>Synthetic image fixture. Public exhibit eligible.</figcaption>
+          </figure>
+          <form class="editor">
+            <label for="transcript">Transcript</label>
+            <textarea id="transcript" rows="9">A synthetic Arabic page describes an astrolabe, a latitude table, and a teacher's note.</textarea>
+            <div class="toolbar">
+              <button type="button">Save revision</button>
+              <button type="button">Mark reviewed</button>
+              <button type="button">Extract entities</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="graph" class="workspace" aria-labelledby="graph-title">
+        <div class="section-head">
+          <h2 id="graph-title">Entity Validation</h2>
+          <span class="badge">Human review required</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Candidate</th><th>Type</th><th>Confidence</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Synthetic Astrolabe Treatise</td><td>Work</td><td>0.60</td><td>Validated</td></tr>
+              <tr><td>Uncertain manuscript reading</td><td>Concept</td><td>0.70</td><td>Candidate</td></tr>
+              <tr><td>Demo learning circle</td><td>Place</td><td>0.80</td><td>Candidate</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="exhibit" class="workspace" aria-labelledby="exhibit-title">
+        <div class="section-head">
+          <h2 id="exhibit-title">Exhibit And Export</h2>
+          <span class="badge">Rights gate active</span>
+        </div>
+        <div class="grid compact">
+          <article class="panel success">
+            <h3>Science showcase</h3>
+            <p>Status: published. Provenance, rights, transcript, and uncertainty retained.</p>
+          </article>
+          <article class="panel warning">
+            <h3>Travel account</h3>
+            <p>Status: blocked. Rights review and location sensitivity prevent public display.</p>
+          </article>
+        </div>
+        <aside class="ethics">
+          <h3>Conservation and provenance boundary</h3>
+          <p>Real digitization requires collection permission, trained conservators, rights review, and culturally sensitive publication controls.</p>
+        </aside>
+      </section>
+
+      <section class="arabic-panel" dir="rtl" lang="ar">
+        <h2>بوابة المساهمين</h2>
+        <p>تعرض هذه الواجهة مساراً تجريبياً فقط: إدخال الحقوق، مراجعة النسخ، اعتماد الكيانات، ونشر المعرض بعد تحقق الحقوق والمصدر.</p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

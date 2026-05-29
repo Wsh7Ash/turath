@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wsh7ash.github.io/turath/schemas/turath-metadata.schema.json",
+  "title": "Turath Metadata Record",
+  "type": "object",
+  "required": ["id", "title", "rights", "provenance", "review_status"],
+  "properties": {
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "title_ar": {"type": "string"},
+    "rights": {
+      "type": "object",
+      "required": ["basis", "license", "allowed_use", "removal_contact"],
+      "properties": {
+        "basis": {"type": "string"},
+        "license": {"type": "string"},
+        "allowed_use": {"type": "string"},
+        "removal_contact": {"type": "string"}
+      }
+    },
+    "provenance": {"type": "object"},
+    "review_status": {"type": "string"},
+    "public": {"type": "boolean"}
+  }
+}

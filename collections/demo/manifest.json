@@ -1,0 +1,25 @@
+{
+  "collection_id": "collection-demo",
+  "title": "Synthetic Arab Manuscript Teaching Set",
+  "rights_contact": "rights@example.org",
+  "items": [
+    {
+      "item_id": "item-science",
+      "page_id": "page-science-001",
+      "asset": "pages/science-page.svg",
+      "rights": "public synthetic demo"
+    },
+    {
+      "item_id": "item-travel",
+      "page_id": "page-travel-001",
+      "asset": "pages/travel-page.svg",
+      "rights": "restricted local review demo"
+    },
+    {
+      "item_id": "item-catalog",
+      "page_id": "page-catalog-001",
+      "asset": "pages/catalog-page.svg",
+      "rights": "public synthetic demo"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wsh7ash.github.io/turath/schemas/turath-events.schema.json",
+  "title": "Turath Domain Event",
+  "type": "object",
+  "required": ["id", "type", "payload", "at"],
+  "properties": {
+    "id": {"type": "string"},
+    "type": {
+      "type": "string",
+      "enum": [
+        "item.cataloged",
+        "page.ingested-with-rights",
+        "ocr.completed",
+        "transcription.revised",
+        "transcription.reviewed",
+        "entity.candidates-extracted",
+        "graph.assertion-validated",
+        "exhibit.published",
+        "exhibit.blocked",
+        "takedown.requested"
+      ]
+    },
+    "payload": {"type": "object"},
+    "at": {"type": "string", "format": "date-time"}
+  }
+}

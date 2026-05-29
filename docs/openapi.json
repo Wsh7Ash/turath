@@ -1,0 +1,237 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Turath Catalog API",
+    "version": "0.1.0",
+    "description": "Rights-aware synthetic manuscript digitization demonstrator API. Not for production."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080"
+    }
+  ],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "Service status"
+          }
+        }
+      }
+    },
+    "/api/v1/collections": {
+      "get": {
+        "summary": "List demo collections",
+        "responses": {
+          "200": {
+            "description": "Synthetic collection list"
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/ocr": {
+      "post": {
+        "summary": "Run deterministic OCR fixture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OCR result with uncertainty and review flag"
+          }
+        }
+      }
+    },
+    "/api/v1/pages/{id}/transcript": {
+      "get": {
+        "summary": "Get transcript revisions for a page",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transcript record"
+          }
+        }
+      }
+    },
+    "/api/v1/transcripts/{id}/revisions": {
+      "post": {
+        "summary": "Append a transcript revision",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["text"],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "author": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Revision created"
+          }
+        }
+      }
+    },
+    "/api/v1/transcripts/{id}/review": {
+      "post": {
+        "summary": "Mark transcript as reviewed",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Review record"
+          }
+        }
+      }
+    },
+    "/api/v1/transcripts/{id}/entities/extract": {
+      "post": {
+        "summary": "Extract deterministic entity candidates",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Entity candidates requiring review"
+          }
+        }
+      }
+    },
+    "/api/v1/entities/{id}/validate": {
+      "post": {
+        "summary": "Validate an entity candidate into a graph assertion",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Validated graph assertion"
+          }
+        }
+      }
+    },
+    "/api/v1/graph/search": {
+      "get": {
+        "summary": "Return public validated graph assertions",
+        "responses": {
+          "200": {
+            "description": "Public graph assertions only"
+          }
+        }
+      }
+    },
+    "/api/v1/exhibits": {
+      "post": {
+        "summary": "Create a rights-gated public exhibit",
+        "responses": {
+          "201": {
+            "description": "Exhibit published"
+          },
+          "409": {
+            "description": "Exhibit blocked by rights, provenance, or takedown gate"
+          }
+        }
+      }
+    },
+    "/api/v1/exports/{id}": {
+      "get": {
+        "summary": "Export a provenance-preserving metadata package",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Export package"
+          }
+        }
+      }
+    },
+    "/api/v1/takedown-requests": {
+      "post": {
+        "summary": "Create a takedown request that hides public demo assets",
+        "responses": {
+          "201": {
+            "description": "Takedown request recorded"
+          }
+        }
+      }
+    },
+    "/api/v1/audit/events": {
+      "get": {
+        "summary": "List local audit events",
+        "responses": {
+          "200": {
+            "description": "Audit event list"
+          }
+        }
+      }
+    }
+  }
+}

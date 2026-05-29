@@ -1,0 +1,308 @@
+:root {
+  color-scheme: light;
+  --ink: #19212b;
+  --muted: #536170;
+  --line: #d5dde5;
+  --surface: #f6f8fb;
+  --panel: #ffffff;
+  --teal: #116a68;
+  --indigo: #3c4a8f;
+  --amber: #9b6417;
+  --green: #20734a;
+  --red: #a33b3b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  min-height: 40px;
+  padding: 0 0.8rem;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  border-color: var(--teal);
+  outline: 2px solid rgba(17, 106, 104, 0.18);
+}
+
+.topbar {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem clamp(1rem, 3vw, 2.25rem);
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar h1 {
+  margin: 0.1rem 0 0;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}
+
+.banner,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin: 0;
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  background: #eaf4f3;
+  color: var(--teal);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+nav {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.icon-button {
+  width: 42px;
+  padding: 0;
+  font-weight: 800;
+}
+
+main {
+  padding: 1rem clamp(1rem, 3vw, 2.25rem) 2.5rem;
+}
+
+.status-band {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.status-band div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.status-band span,
+.panel p,
+.ethics p,
+figcaption,
+dd {
+  color: var(--muted);
+}
+
+.workspace {
+  display: none;
+  margin-top: 1rem;
+}
+
+.workspace.active {
+  display: block;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.85rem;
+}
+
+.section-head h2,
+.arabic-panel h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.grid.compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel,
+.ethics,
+.arabic-panel,
+.page-preview,
+.editor,
+.table-wrap {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.panel,
+.ethics,
+.arabic-panel,
+.editor,
+.table-wrap {
+  padding: 1rem;
+}
+
+.panel h3,
+.ethics h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+}
+
+.panel p {
+  margin: 0 0 0.8rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+}
+
+dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+}
+
+.warning {
+  border-color: rgba(155, 100, 23, 0.35);
+}
+
+.success {
+  border-color: rgba(32, 115, 74, 0.35);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(320px, 1.2fr);
+  gap: 0.9rem;
+}
+
+.page-preview {
+  margin: 0;
+  overflow: hidden;
+}
+
+.page-preview img {
+  display: block;
+  width: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  background: #f2efe8;
+}
+
+figcaption {
+  padding: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.editor {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.editor label {
+  font-weight: 800;
+}
+
+textarea {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.8rem;
+  color: var(--ink);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.ethics,
+.arabic-panel {
+  margin-top: 0.9rem;
+}
+
+.arabic-panel {
+  border-color: rgba(60, 74, 143, 0.32);
+}
+
+body.arabic-mode {
+  direction: rtl;
+}
+
+body.arabic-mode th,
+body.arabic-mode td {
+  text-align: right;
+}
+
+@media (max-width: 820px) {
+  .topbar,
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .status-band,
+  .grid,
+  .grid.compact,
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    width: 100%;
+  }
+}

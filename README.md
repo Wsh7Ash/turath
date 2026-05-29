@@ -1,92 +1,112 @@
-# تراث (Turath) - Arabic Manuscript OCR & Transcription
+# Turath
 
-An open-source platform for digitizing and transcribing historical Arabic manuscripts from libraries across the Arab world.
+Rights-aware manuscript cataloging, OCR/HTR, transcription, and cultural knowledge-graph workbench.
 
-## 🎯 Mission
+`RIGHTS-SAFE SYNTHETIC DEMO` - this repository is a runnable local MVP, not a production digitization system.
 
-Preserve Arabic cultural heritage by creating a collaborative platform where volunteers worldwide can transcribe scanned manuscripts from institutions like:
-- University of Jordan Library
-- King Fahd National Library (KSA)
-- Qatar Digital Library
+## Existing Prototype
 
-## ✨ Features
+The upstream `master` branch already contained a small Flask transcription prototype (`app.py`, `templates/`, `requirements.txt`, and `uploads/.gitkeep`). This PR preserves those files and adds a safer moonshot MVP layer around rights, provenance, takedown, uncertainty, and governance.
 
-- **Image Upload**: Support for various image formats (PNG, JPG, TIFF)
-- **Script Type Support**: Ruq'ah, Diwani, Naskh, and Thuluth scripts
-- **Collaborative Transcription**: Volunteer contributors create ground-truth transcriptions
-- **Origin Tracking**: Track manuscript sources across different countries
-- **Confidence Scoring**: Contributors rate their transcription confidence
-- **Bilingual Interface**: Arabic-first UI with RTL support
+## Mission And Boundaries
 
-## 🛠 Tech Stack
+Turath demonstrates how a cultural-heritage workbench can keep rights, provenance, uncertainty, review, takedown, and conservation boundaries visible in the workflow. It ships only synthetic manuscript-like fixtures.
 
-- **Backend**: Flask (Python)
-- **Database**: SQLite
-- **OCR Engine**: Kraken OCR (integration ready)
-- **Data Labeling**: Label Studio compatible
-- **Frontend**: Bootstrap 5 with Arabic fonts (Amiri)
+The current MVP proves local workflow behavior. The moonshot vision remains future work: institutional collection adapters, IIIF/TEI export, graph reconciliation, trained OCR/HTR model interfaces, preservation governance, and expert-reviewed public exhibits.
 
-## 🚀 Getting Started
+## Architecture
 
-### Installation
-
-```bash
-# Install dependencies
-pip install -r requirements.txt
-
-# Create uploads directory
-mkdir uploads
+```mermaid
+flowchart LR
+  Workbench[Static bilingual workbench] --> API[Catalog API]
+  API --> Domain[Rights and review domain]
+  Domain --> Fixtures[Synthetic fixtures and provenance]
+  Domain --> Export[Metadata export package]
+  Domain --> Graph[Validated graph assertions]
+  Legacy[Existing Flask prototype] -. preserved .-> Repository[Repository]
+  Adapters[Future adapters: FastAPI, PostgreSQL, Neo4j, IIIF, TEI, Kraken] -. documented only .-> API
 ```
 
-### Running the Application
+## MVP Features
+
+- Synthetic collection catalog with three manuscript-style fixtures.
+- Rights and provenance intake records.
+- Deterministic OCR/HTR fixture outputs with uncertainty.
+- Versioned transcription revisions and review status.
+- Entity candidate extraction with human validation gate.
+- Public exhibit publishing blocked by rights, provenance, or takedown state.
+- Export packages that preserve attribution, licensing, provenance, transcript revisions, and uncertainty.
+- English/Arabic static workbench with RTL support and visible demo banner.
+
+## Toolchain
+
+| Tool | Purpose |
+|---|---|
+| Python 3 | Catalog domain, API server, tests |
+| Node.js | JavaScript syntax check for static UI |
+| Docker Compose | Metadata included; not locally verified in this workspace because Docker is not on PATH |
+| Flask | Existing preserved prototype on `app.py` |
+
+## Local Setup
+
+Rights-aware MVP:
+
+```powershell
+cd F:\prjs\Projects\Archieve_2\projects1\turath
+python -m unittest discover -s tests -v
+$env:PYTHONPATH="services/catalog-api"; python -m turath_catalog.server
+```
+
+Open `apps/workbench/index.html` directly in a browser for the static UI.
+
+Existing Flask prototype:
 
 ```bash
+pip install -r requirements.txt
 python app.py
 ```
 
-The application will be available at `http://localhost:5000`
+## Environment Variables
 
-## 📁 Project Structure
+See `.env.example`.
 
+## API Examples
+
+- `GET http://127.0.0.1:8080/healthz`
+- `GET http://127.0.0.1:8080/api/v1/collections`
+- `POST http://127.0.0.1:8080/api/v1/pages/page-science-001/ocr`
+- `GET http://127.0.0.1:8080/api/v1/exports/item-science`
+
+OpenAPI: `docs/openapi.json`.
+
+## Tests
+
+```powershell
+python -m unittest discover -s tests -v
+python -m py_compile services/catalog-api/turath_catalog/domain.py services/catalog-api/turath_catalog/server.py
+node --check apps/workbench/app.js
 ```
-turath/
-├── app.py                 # Flask application
-├── requirements.txt       # Python dependencies
-├── turath.db             # SQLite database (auto-created)
-├── uploads/              # Uploaded manuscript images
-└── templates/            # HTML templates
-    ├── base.html
-    ├── index.html
-    ├── upload.html
-    ├── manuscript.html
-    └── transcribe.html
-```
 
-## 🤝 Contributing
+## Data Provenance
 
-This project welcomes contributions from:
-- Digital humanities scholars
-- Arabic calligraphy experts
-- ML engineers (for OCR model improvements)
-- Graduate students in Oriental studies
+Fixture provenance manifests live in `data/provenance/`. Every fixture declares origin, rights basis, sensitivity, allowed use, and removal contact.
 
-## 🌍 Global Impact
+## Safeguards
 
-By contributing transcriptions, you help:
-- Train better Arabic OCR models
-- Make historical manuscripts searchable
-- Preserve cultural heritage for future generations
-- Enable research in Arabic studies
+- No real manuscripts, restricted scans, sensitive storage locations, donor records, or real institutional claims.
+- OCR and entity outputs are uncertain until reviewed.
+- Public exhibits require rights-cleared pages and reviewed provenance.
+- Takedown requests hide public demo assets.
+- Conservation and scanner content is conceptual only.
 
-## 📄 License
+## Roadmap
 
-MIT License - Open source for cultural preservation
+See `docs/roadmap.md` for the first prioritized issues: IIIF adapter, TEI export, Kraken/eScriptorium interface, ground-truth contribution workflow, provenance advisory RFC, rights/takedown tests, multilingual accessibility, and conservator design review.
 
-## 🔮 Future Roadmap
+## Arabic Quick Start
 
-- [ ] Integrate Kraken OCR for automatic transcription
-- [ ] Add Label Studio integration for advanced labeling
-- [ ] Implement ML model training pipeline
-- [ ] Add batch upload functionality
-- [ ] Create API for external applications
-- [ ] Add version control for transcriptions
+See `docs/ar/QUICKSTART.md`.
+
+## License
+
+Software added by this MVP is Apache-2.0. Existing upstream prototype licensing notes remain visible in history. Fixtures, metadata, model outputs, and documentation carry item-level rights notes in `data/provenance/` and repository docs.
